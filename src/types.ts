@@ -11,6 +11,8 @@ export type ActivePage =
   | 'blog'
   | 'about'
   | 'contact'
+  | 'terms'
+  | 'privacy'
   | 'blog-prompt-to-film'
   | 'blog-ai-walkthroughs-prelaunch'
   | 'blog-crop-nutrition-video'

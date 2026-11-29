@@ -13,6 +13,8 @@ import ContactView from './components/ContactView';
 import NotFoundView from './components/NotFoundView';
 import { ActivePage } from './types';
 import { getActivePageFromPath, getPagePath } from './utils/routes';
+import { getPageMeta, buildJsonLd } from './site';
+import LegalView from './components/LegalView';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -34,7 +36,7 @@ function BlogRouteWrapper({ handlePageChange }: { handlePageChange: (page: Activ
   return <BlogDetailView articleSlug={articleSlug} setActivePage={handlePageChange} />;
 }
 
-function AppContent() {
+export function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
   const activePage = getActivePageFromPath(location.pathname);
@@ -56,77 +58,12 @@ function AppContent() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // SEO: Update HTML Meta Title and Description on View changes
+  // SEO: keep title, description and JSON-LD in sync on client-side navigation.
+  // The server renders the same values into the first HTML response (see server.ts).
   useEffect(() => {
-    let title = 'AI Video Production & Meta Ads Agency | Pravibe Smarttech';
-    let description = 'High-fidelity video production, Meta lead ads, and WhatsApp CRM automations for real estate, FMCG, and agribusinesses in Jayanagar, Bengaluru.';
-
-    switch (activePage) {
-      case 'home':
-        title = 'AI Video Production & Meta Ads Agency | Pravibe Smarttech';
-        description = 'High-fidelity video production, Meta lead ads, and WhatsApp CRM automations for real estate, FMCG, and agribusinesses in Jayanagar, Bengaluru.';
-        break;
-      case 'services':
-        title = 'Specialist Capabilities & Pipelines | Pravibe Smarttech';
-        description = 'Explore our full production and lead acquisition services under one roof: AI Video, Meta Ads, WhatsApp CRM, and Custom Intelligent Agents.';
-        break;
-      case 'service-ai-video':
-        title = 'AI Video & Films Pipeline | Pravibe Smarttech';
-        description = 'High-end cinematic AI video production that slashes traditional shoot budgets by 70%. Storyboarding, localized voiceovers, and premium rendering.';
-        break;
-      case 'service-meta-ads':
-        title = 'Meta Ads & Lead Generation | Pravibe Smarttech';
-        description = 'Facebook & Instagram conversion campaigns engineered for serious ROAS and predictable buyer pipelines.';
-        break;
-      case 'service-whatsapp-crm':
-        title = 'WhatsApp CRM Integration | Pravibe Smarttech';
-        description = 'Convert lead clicks into qualified buyer conversations in under 60 seconds with our automated chat sequences.';
-        break;
-      case 'service-ai-agents':
-        title = 'AI Intelligent Agents & Automation | Pravibe Smarttech';
-        description = 'Custom AI agents trained on your business knowledge to resolve front-line inquiries and book appointments 24/7.';
-        break;
-      case 'service-brand-design':
-        title = 'Brand & Promo Design | Pravibe Smarttech';
-        description = 'Scroll-stopping digital brand identities, packaging concepts, and collateral optimized specifically for mobile screens.';
-        break;
-      case 'service-social-media':
-        title = 'Social Media Management | Pravibe Smarttech';
-        description = 'Full-service content scheduling, video script-writing, and audience engagement to turn social into a compounding asset.';
-        break;
-      case 'service-website-development':
-        title = 'Website Development | Pravibe Smarttech';
-        description = 'High-converting landing page layouts and custom multipage website experiences built for sub-second speed and lead capture.';
-        break;
-      case 'blog-prompt-to-film':
-        title = 'Prompt-to-Film Pipeline | Pravibe Insights';
-        description = 'How one line of text becomes a cinematic launch campaign. Read our deep research on prompt structures and video continuity.';
-        break;
-      case 'blog-crop-nutrition-video':
-        title = 'Selling Crop Nutrition on Video | Pravibe Insights';
-        description = 'A guide on how 3D molecular micro-simulations and localized voiceovers convert risk-averse modern farmers.';
-        break;
-      case 'blog-meta-click-to-whatsapp':
-        title = 'Direct Click-to-WhatsApp Conversions | Pravibe Insights';
-        description = 'How bypassing landing pages and using automated qualifying flows drives massive sales under 60 seconds.';
-        break;
-      case 'blog':
-        title = 'Pravibe Insights & Deep Research';
-        description = 'Read our findings on prompt-to-film pipelines, real estate launch film retention, agricultural video conversions, and instant lead reply automations.';
-        break;
-      case 'about':
-        title = 'About Pravibe Smarttech | AI Video & Meta Ads Agency';
-        description = "Built by people who'd rather ship than pitch. Discover Pramod Shetty's story, values, and how the team is structured.";
-        break;
-      case 'contact':
-        title = 'Get a Free Demo Video | Contact Pravibe Smarttech';
-        description = 'Book an campaign audit with Pramod Shetty. Submit your project parameters to receive a custom AI cinematic storyboard draft.';
-        break;
-    }
-
+    const { title, description } = getPageMeta(location.pathname);
     document.title = title;
 
-    // Update Meta Description
     let metaDescription = document.querySelector('meta[name="description"]');
     if (!metaDescription) {
       metaDescription = document.createElement('meta');
@@ -135,58 +72,15 @@ function AppContent() {
     }
     metaDescription.setAttribute('content', description);
 
-    // Inject JSON-LD structured schema dynamically for home & blog pages
-    const oldSchema = document.getElementById('jsonld-schema');
-    if (oldSchema) oldSchema.remove();
-
-    const script = document.createElement('script');
-    script.setAttribute('type', 'application/ld+json');
-    script.setAttribute('id', 'jsonld-schema');
-
-    if (activePage === 'home') {
-      script.innerHTML = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'ProfessionalService',
-        '@id': 'https://pravibesmarttech.com/#localbusiness',
-        'name': 'Pravibe Smarttech',
-        'description': description,
-        'image': 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&q=80',
-        'telephone': '+91-8970382380',
-        'email': 'pramodsshetty021@gmail.com',
-        'address': {
-          '@type': 'PostalAddress',
-          'streetAddress': 'Jayanagar 4th Block',
-          'addressLocality': 'Bengaluru',
-          'addressRegion': 'Karnataka',
-          'postalCode': '560041',
-          'addressCountry': 'IN'
-        },
-        'founder': {
-          '@type': 'Person',
-          'name': 'Pramod Shetty'
-        },
-        'areaServed': ['Bengaluru', 'Karnataka', 'India'],
-        'knowsAbout': ['AI Video', 'Meta Lead Ads', 'WhatsApp Automation', 'AI Chat Agents', 'Brand Design']
-      });
-      document.head.appendChild(script);
-    } else if (activePage === 'blog') {
-      script.innerHTML = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Blog',
-        'name': 'Pravibe Insights & Deep Research',
-        'description': description,
-        'publisher': {
-          '@type': 'Organization',
-          'name': 'Pravibe Smarttech',
-          'logo': {
-            '@type': 'ImageObject',
-            'url': 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&q=80'
-          }
-        }
-      });
+    let script = document.getElementById('jsonld-schema');
+    if (!script) {
+      script = document.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('id', 'jsonld-schema');
       document.head.appendChild(script);
     }
-  }, [activePage]);
+    script.textContent = JSON.stringify(buildJsonLd(location.pathname));
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0B0E1A] text-white antialiased">
@@ -222,6 +116,8 @@ function AppContent() {
 
             <Route path="/about" element={<AboutView setActivePage={handlePageChange} />} />
             <Route path="/contact" element={<ContactView setActivePage={handlePageChange} />} />
+            <Route path="/terms" element={<LegalView kind="terms" />} />
+            <Route path="/privacy" element={<LegalView kind="privacy" />} />
 
             <Route path="*" element={<NotFoundView setActivePage={handlePageChange} />} />
           </Routes>

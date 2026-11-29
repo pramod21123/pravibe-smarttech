@@ -1,0 +1,337 @@
+// Shared site facts, page metadata, JSON-LD and llms.txt.
+// Used by the React app (browser + server render) and by server.ts.
+import { ActivePage } from './types';
+import { SERVICES, BLOG_ARTICLES } from './data';
+import { getActivePageFromPath, getPagePath } from './utils/routes';
+
+export const SITE = {
+  name: 'Pravibe Smarttech',
+  url: 'https://pravibesmarttech.com',
+  logo: 'https://pravibesmarttech.com/logo.png',
+  image: 'https://pravibesmarttech.com/og-image.jpg',
+  telephone: '+91-8970382380',
+  email: 'pramodsshetty021@gmail.com',
+  whatsapp: 'https://wa.me/918970382380',
+  founder: 'Pramod Shetty',
+  summary:
+    'Pravibe Smarttech is an AI video production and Meta ads agency in Jayanagar, Bengaluru. It makes AI films, runs Meta lead ads and builds WhatsApp CRM automations, AI agents and websites for real estate, FMCG and agribusiness brands.',
+  address: {
+    streetAddress: 'Jayanagar 4th Block',
+    addressLocality: 'Bengaluru',
+    addressRegion: 'Karnataka',
+    postalCode: '560041',
+    addressCountry: 'IN',
+  },
+  // Public profiles of the business. Add more (Google Business Profile, LinkedIn, YouTube) here.
+  sameAs: ['https://www.instagram.com/pravibe_smarttech/'],
+};
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+const DEFAULT_META: PageMeta = {
+  title: 'AI Video Production & Meta Ads Agency | Pravibe Smarttech',
+  description:
+    'High-fidelity video production, Meta lead ads, and WhatsApp CRM automations for real estate, FMCG, and agribusinesses in Jayanagar, Bengaluru.',
+};
+
+const META: Partial<Record<ActivePage, PageMeta>> = {
+  home: DEFAULT_META,
+  services: {
+    title: 'Specialist Capabilities & Pipelines | Pravibe Smarttech',
+    description:
+      'Explore our full production and lead acquisition services under one roof: AI Video, Meta Ads, WhatsApp CRM, and Custom Intelligent Agents.',
+  },
+  'service-ai-video': {
+    title: 'AI Video & Films Pipeline | Pravibe Smarttech',
+    description:
+      'High-end cinematic AI video production that slashes traditional shoot budgets by 70%. Storyboarding, localized voiceovers, and premium rendering.',
+  },
+  'service-meta-ads': {
+    title: 'Meta Ads & Lead Generation | Pravibe Smarttech',
+    description: 'Facebook & Instagram conversion campaigns engineered for serious ROAS and predictable buyer pipelines.',
+  },
+  'service-whatsapp-crm': {
+    title: 'WhatsApp CRM Integration | Pravibe Smarttech',
+    description: 'Convert lead clicks into qualified buyer conversations in under 60 seconds with our automated chat sequences.',
+  },
+  'service-ai-agents': {
+    title: 'AI Intelligent Agents & Automation | Pravibe Smarttech',
+    description: 'Custom AI agents trained on your business knowledge to resolve front-line inquiries and book appointments 24/7.',
+  },
+  'service-brand-design': {
+    title: 'Brand & Promo Design | Pravibe Smarttech',
+    description: 'Scroll-stopping digital brand identities, packaging concepts, and collateral optimized specifically for mobile screens.',
+  },
+  'service-social-media': {
+    title: 'Social Media Management | Pravibe Smarttech',
+    description: 'Full-service content scheduling, video script-writing, and audience engagement to turn social into a compounding asset.',
+  },
+  'service-website-development': {
+    title: 'Website Development | Pravibe Smarttech',
+    description: 'High-converting landing page layouts and custom multipage website experiences built for sub-second speed and lead capture.',
+  },
+  'blog-prompt-to-film': {
+    title: 'Prompt-to-Film Pipeline | Pravibe Insights',
+    description: 'How one line of text becomes a cinematic launch campaign. Read our deep research on prompt structures and video continuity.',
+  },
+  'blog-crop-nutrition-video': {
+    title: 'Selling Crop Nutrition on Video | Pravibe Insights',
+    description: 'A guide on how 3D molecular micro-simulations and localized voiceovers convert risk-averse modern farmers.',
+  },
+  'blog-meta-click-to-whatsapp': {
+    title: 'Direct Click-to-WhatsApp Conversions | Pravibe Insights',
+    description: 'How bypassing landing pages and using automated qualifying flows drives massive sales under 60 seconds.',
+  },
+  blog: {
+    title: 'Pravibe Insights & Deep Research',
+    description:
+      'Read our findings on prompt-to-film pipelines, real estate launch film retention, agricultural video conversions, and instant lead reply automations.',
+  },
+  about: {
+    title: 'About Pravibe Smarttech | AI Video & Meta Ads Agency',
+    description: "Built by people who'd rather ship than pitch. Discover Pramod Shetty's story, values, and how the team is structured.",
+  },
+  contact: {
+    title: 'Get a Free Demo Video | Contact Pravibe Smarttech',
+    description: 'Book a campaign audit with Pramod Shetty. Submit your project parameters to receive a custom AI cinematic storyboard draft.',
+  },
+  terms: {
+    title: 'Terms of Service | Pravibe Smarttech',
+    description: 'The terms that apply when you use pravibesmarttech.com or hire Pravibe Smarttech for a project.',
+  },
+  privacy: {
+    title: 'Privacy Policy | Pravibe Smarttech',
+    description: 'What personal data Pravibe Smarttech collects through this website, why, and how to ask for it to be deleted.',
+  },
+};
+
+export const NOT_FOUND_META: PageMeta = {
+  title: 'Page Not Found | Pravibe Smarttech',
+  description: 'This page does not exist. Browse our services, blog, or contact Pravibe Smarttech.',
+};
+
+/** Every path the site really serves (without trailing slash). */
+export function knownPaths(): string[] {
+  return [
+    '/',
+    '/services',
+    ...SERVICES.map((s) => `/services/${s.id}`),
+    '/blog',
+    ...BLOG_ARTICLES.map((a) => `/blog/${a.id}`),
+    '/about',
+    '/contact',
+    '/terms',
+    '/privacy',
+  ];
+}
+
+export function normalizePath(pathname: string): string {
+  return pathname.replace(/\/+$/, '') || '/';
+}
+
+export function isKnownPath(pathname: string): boolean {
+  return knownPaths().includes(normalizePath(pathname));
+}
+
+export function getPageMeta(pathname: string): PageMeta {
+  if (!isKnownPath(pathname)) return NOT_FOUND_META;
+  const page = getActivePageFromPath(pathname);
+  if (META[page]) return META[page]!;
+  if (page.startsWith('blog-')) {
+    const article = BLOG_ARTICLES.find((a) => `blog-${a.id}` === page);
+    if (article) return { title: `${article.title} | Pravibe Insights`, description: article.excerpt };
+  }
+  return DEFAULT_META;
+}
+
+function toIsoDate(d: string): string {
+  const parsed = new Date(d + ' UTC');
+  return isNaN(parsed.getTime()) ? d : parsed.toISOString().slice(0, 10);
+}
+
+const ORG_ID = `${SITE.url}/#organization`;
+const WEBSITE_ID = `${SITE.url}/#website`;
+
+export function organizationNode() {
+  return {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': ORG_ID,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: { '@type': 'ImageObject', url: SITE.logo },
+    image: SITE.image,
+    description: SITE.summary,
+    telephone: SITE.telephone,
+    email: SITE.email,
+    address: { '@type': 'PostalAddress', ...SITE.address },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: SITE.telephone,
+        email: SITE.email,
+        url: `${SITE.url}/contact`,
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Kannada', 'Hindi'],
+      },
+    ],
+    founder: { '@type': 'Person', name: SITE.founder },
+    areaServed: ['Bengaluru', 'Karnataka', 'India'],
+    knowsAbout: ['AI Video', 'Meta Lead Ads', 'WhatsApp Automation', 'AI Chat Agents', 'Brand Design', 'Website Development'],
+    sameAs: SITE.sameAs,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: SERVICES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@id': `${SITE.url}/services/${s.id}#service` },
+      })),
+    },
+  };
+}
+
+function serviceNode(s: (typeof SERVICES)[number]) {
+  return {
+    '@type': 'Service',
+    '@id': `${SITE.url}/services/${s.id}#service`,
+    name: s.title,
+    description: s.shortDesc,
+    url: `${SITE.url}/services/${s.id}`,
+    provider: { '@id': ORG_ID },
+    areaServed: 'IN',
+  };
+}
+
+function crumb(items: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: `${SITE.url}${it.path === '/' ? '/' : it.path}`,
+    })),
+  };
+}
+
+/** JSON-LD @graph for a given path. */
+export function buildJsonLd(pathname: string) {
+  const path = normalizePath(pathname);
+  const meta = getPageMeta(path);
+  const url = `${SITE.url}${path === '/' ? '/' : path}`;
+  const page = getActivePageFromPath(path);
+
+  const graph: any[] = [
+    organizationNode(),
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: `${SITE.url}/`,
+      name: SITE.name,
+      description: DEFAULT_META.description,
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en-IN',
+    },
+  ];
+
+  let pageType = 'WebPage';
+  if (page === 'about') pageType = 'AboutPage';
+  if (page === 'contact') pageType = 'ContactPage';
+  if (page === 'blog' || page === 'services') pageType = 'CollectionPage';
+
+  graph.push({
+    '@type': pageType,
+    '@id': `${url}#webpage`,
+    url,
+    name: meta.title,
+    description: meta.description,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORG_ID },
+    inLanguage: 'en-IN',
+  });
+
+  if (path === '/' || page === 'services') {
+    SERVICES.forEach((s) => graph.push(serviceNode(s)));
+  }
+
+  if (page.startsWith('service-')) {
+    const s = SERVICES.find((x) => x.slug === page);
+    if (s) {
+      graph.push(serviceNode(s));
+      graph.push(crumb([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.title, path: `/services/${s.id}` }]));
+    }
+  }
+
+  if (page === 'blog') {
+    graph.push({
+      '@type': 'Blog',
+      '@id': `${SITE.url}/blog#blog`,
+      name: 'Pravibe Insights & Deep Research',
+      url: `${SITE.url}/blog`,
+      publisher: { '@id': ORG_ID },
+      blogPost: BLOG_ARTICLES.map((a) => ({ '@id': `${SITE.url}/blog/${a.id}#article` })),
+    });
+  }
+
+  if (page.startsWith('blog-')) {
+    const a = BLOG_ARTICLES.find((x) => `blog-${x.id}` === page);
+    if (a) {
+      graph.push({
+        '@type': 'BlogPosting',
+        '@id': `${SITE.url}/blog/${a.id}#article`,
+        headline: a.title,
+        description: a.excerpt,
+        image: a.photoUrl,
+        datePublished: toIsoDate(a.date),
+        author: { '@type': 'Person', name: a.author },
+        publisher: { '@id': ORG_ID },
+        mainEntityOfPage: `${SITE.url}/blog/${a.id}`,
+        articleSection: a.category,
+      });
+      graph.push(crumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: a.title, path: `/blog/${a.id}` }]));
+    }
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** llms.txt (https://llmstxt.org) */
+export function buildLlmsTxt(): string {
+  const u = (p: string) => `${SITE.url}${p}`;
+  return [
+    `# ${SITE.name}`,
+    '',
+    `> ${SITE.summary}`,
+    '',
+    `Contact: ${SITE.telephone} · ${SITE.email} · WhatsApp ${SITE.whatsapp}. Office: Jayanagar 4th Block, Bengaluru 560041, India.`,
+    'Every page is also available as Markdown: send `Accept: text/markdown`, or add `.md` to the path (for example /services.md, and /index.md for the homepage).',
+    '',
+    '## Main pages',
+    '',
+    `- [Home](${u('/index.md')}): What we do, results and clients`,
+    `- [Services](${u('/services.md')}): All services in one place`,
+    `- [About](${u('/about.md')}): Who runs Pravibe Smarttech and how we work`,
+    `- [Contact](${u('/contact.md')}): Phone, email, WhatsApp and the free demo video form`,
+    '',
+    '## Services',
+    '',
+    ...SERVICES.map((s) => `- [${s.title}](${u(`/services/${s.id}.md`)}): ${s.shortDesc}`),
+    '',
+    '## Blog',
+    '',
+    ...BLOG_ARTICLES.map((a) => `- [${a.title}](${u(`/blog/${a.id}.md`)}): ${a.excerpt}`),
+    '',
+    '## Optional',
+    '',
+    `- [Terms of Service](${u('/terms.md')})`,
+    `- [Privacy Policy](${u('/privacy.md')})`,
+    `- [MCP server card](${u('/.well-known/mcp/server-card.json')}): Read-only MCP server at ${u('/mcp')} with tools for services, blog posts and contact details`,
+    `- [Sitemap](${u('/sitemap.xml')})`,
+    '',
+  ].join('\n');
+}
+
+export { getPagePath };

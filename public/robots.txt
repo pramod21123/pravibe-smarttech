@@ -1,4 +1,9 @@
+# Content signals (https://contentsignals.org):
+# search   = building a search index and showing links/snippets
+# ai-input = using pages as live input to AI answers (with links back)
+# ai-train = training or fine-tuning AI models
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://pravibesmarttech.com/sitemap.xml

@@ -6,6 +6,8 @@ export function getPagePath(page: ActivePage): string {
   if (page === 'blog') return '/blog';
   if (page === 'about') return '/about';
   if (page === 'contact') return '/contact';
+  if (page === 'terms') return '/terms';
+  if (page === 'privacy') return '/privacy';
 
   if (page.startsWith('service-')) {
     const id = page.replace('service-', '');
@@ -28,6 +30,8 @@ export function getActivePageFromPath(pathname: string): ActivePage {
   if (cleanPath === '/blog') return 'blog';
   if (cleanPath === '/about') return 'about';
   if (cleanPath === '/contact') return 'contact';
+  if (cleanPath === '/terms') return 'terms';
+  if (cleanPath === '/privacy') return 'privacy';
 
   if (cleanPath.startsWith('/services/')) {
     const id = cleanPath.replace('/services/', '');

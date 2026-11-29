@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, Twitter, Youtube, Linkedin, Instagram, ArrowUpRight, MapPin, Mail, MessageSquare, Calendar, ChevronRight } from 'lucide-react';
+import { Sparkles, Twitter, Youtube, Linkedin, Instagram, ArrowUpRight, MapPin, Mail, Phone, MessageSquare, Calendar, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ActivePage } from '../types';
 import { getPagePath } from '../utils/routes';
@@ -73,9 +73,10 @@ export default function Footer({ setActivePage }: FooterProps) {
             {/* Left Services Column */}
             <div className="space-y-3">
               {servicesListLeft.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => navigateTo(item.page)}
+                  href={getPagePath(item.page)}
+                  onClick={(e) => { e.preventDefault(); navigateTo(item.page); }}
                   id={item.id}
                   className="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 hover:border-white/15 transition-all group cursor-pointer text-left"
                 >
@@ -83,16 +84,17 @@ export default function Footer({ setActivePage }: FooterProps) {
                     {item.name}
                   </span>
                   <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-brand-red group-hover:translate-x-0.5 transition-all" />
-                </button>
+                </a>
               ))}
             </div>
 
             {/* Right Services Column */}
             <div className="space-y-3">
               {servicesListRight.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => navigateTo(item.page)}
+                  href={getPagePath(item.page)}
+                  onClick={(e) => { e.preventDefault(); navigateTo(item.page); }}
                   id={item.id}
                   className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all group cursor-pointer text-left ${
                     item.highlight 
@@ -104,7 +106,7 @@ export default function Footer({ setActivePage }: FooterProps) {
                     {item.name}
                   </span>
                   <ChevronRight className={`w-4 h-4 ${item.highlight ? 'text-brand-red' : 'text-text-muted group-hover:text-brand-red'} group-hover:translate-x-0.5 transition-all`} />
-                </button>
+                </a>
               ))}
             </div>
           </div>
@@ -146,15 +148,25 @@ export default function Footer({ setActivePage }: FooterProps) {
                 <span>Email Us</span>
               </a>
 
-              <button
-                onClick={() => navigateTo('contact')}
+              <a
+                href="tel:+918970382380"
+                id="footer-support-phone"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 text-xs font-medium transition-all"
+              >
+                <Phone className="w-3.5 h-3.5 text-brand-red" />
+                <span>+91 89703 82380</span>
+              </a>
+
+              <a
+                href="/contact"
+                onClick={(e) => { e.preventDefault(); navigateTo('contact'); }}
                 id="footer-support-schedule"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-orange-500 text-white font-bold text-xs shadow-lg shadow-brand-red/20 hover:opacity-95 transition-all cursor-pointer"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Schedule AI Audit</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -189,13 +201,17 @@ export default function Footer({ setActivePage }: FooterProps) {
             <p>
               &copy; 2026 Pravibe Smarttech. All rights reserved.
             </p>
-            <div className="flex justify-center md:justify-start gap-3 text-[11px] text-text-muted/60">
-              <button onClick={() => navigateTo('about')} className="hover:text-white transition-colors cursor-pointer">Privacy Policy</button>
+            <nav aria-label="Company and legal" className="flex flex-wrap justify-center md:justify-start gap-3 text-[11px] text-text-muted/60">
+              <a href="/about" onClick={(e) => { e.preventDefault(); navigateTo('about'); }} className="hover:text-white transition-colors cursor-pointer">About</a>
               <span>&middot;</span>
-              <button onClick={() => navigateTo('about')} className="hover:text-white transition-colors cursor-pointer">Terms of Service</button>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); navigateTo('contact'); }} className="hover:text-white transition-colors cursor-pointer">Contact</a>
               <span>&middot;</span>
-              <button onClick={() => navigateTo('services')} className="hover:text-white transition-colors cursor-pointer">Sitemap</button>
-            </div>
+              <a href="/privacy" onClick={(e) => { e.preventDefault(); navigateTo('privacy'); }} className="hover:text-white transition-colors cursor-pointer">Privacy Policy</a>
+              <span>&middot;</span>
+              <a href="/terms" onClick={(e) => { e.preventDefault(); navigateTo('terms'); }} className="hover:text-white transition-colors cursor-pointer">Terms of Service</a>
+              <span>&middot;</span>
+              <a href="/sitemap.xml" className="hover:text-white transition-colors cursor-pointer">Sitemap</a>
+            </nav>
           </div>
 
           {/* Social Icons */}
@@ -231,7 +247,7 @@ export default function Footer({ setActivePage }: FooterProps) {
               <Linkedin className="h-4 w-4" />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/pravibe_smarttech/"
               target="_blank"
               rel="noopener noreferrer"
               className="h-8 w-8 rounded-lg bg-white/5 hover:bg-brand-red border border-white/10 flex items-center justify-center text-text-muted hover:text-white transition-all"
