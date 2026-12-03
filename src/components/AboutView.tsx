@@ -128,7 +128,7 @@ export default function AboutView({ setActivePage }: AboutViewProps) {
             Built by people who'd rather <span className="gradient-text-clip">ship than pitch.</span>
           </h1>
           <p className="text-text-grey text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-            Pravibe Smarttech was founded in Jayanagar, Bengaluru, to eliminate the administrative bloat of traditional marketing agencies. We run a lean, high-velocity creative system built for the AI age.
+            Pravibe Smarttech was founded by Pramod Shetty in Jayanagar, Bengaluru. We create AI video campaigns and marketing automation for brands, combining creative direction with practical production workflows.
           </p>
         </div>
       </section>
@@ -161,7 +161,7 @@ export default function AboutView({ setActivePage }: AboutViewProps) {
             <div className="space-y-1 text-center md:text-left">
               <span className="text-xs font-mono text-brand-red font-bold uppercase tracking-wider block">Leadership</span>
               <h2 className="font-display font-black text-3xl text-white tracking-tight">
-                Pramod Shetty
+                <a href="/pramod-shetty" className="hover:text-brand-red">Pramod Shetty</a>
               </h2>
               <p className="text-xs font-semibold text-text-muted">
                 Founder, Pravibe Smarttech
@@ -175,6 +175,7 @@ export default function AboutView({ setActivePage }: AboutViewProps) {
             <p className="text-sm text-text-grey leading-relaxed">
               Adopting a highly hands-on approach, Pramod leads the core generative rendering and workflow automations inside the studio. He keeps the studio strictly focused on speed + craft, ensuring every film draft and ad set meets rigorous conversion targets before going live.
             </p>
+            <a href="/pramod-shetty" className="inline-block text-sm font-bold text-brand-red hover:underline">Read Pramod Shetty's founder profile</a>
 
             <p className="text-sm text-white italic font-medium leading-relaxed bg-white/5 border-l-2 border-brand-red p-4 rounded-r-lg">
               "We have eliminated everything that stands between a brief and a highly polished, high-performing campaign launch. Our clients work directly with builders, not account administrators."

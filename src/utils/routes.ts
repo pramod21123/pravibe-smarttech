@@ -5,6 +5,7 @@ export function getPagePath(page: ActivePage): string {
   if (page === 'services') return '/services';
   if (page === 'blog') return '/blog';
   if (page === 'about') return '/about';
+  if (page === 'founder') return '/pramod-shetty';
   if (page === 'contact') return '/contact';
   if (page === 'terms') return '/terms';
   if (page === 'privacy') return '/privacy';
@@ -29,6 +30,7 @@ export function getActivePageFromPath(pathname: string): ActivePage {
   if (cleanPath === '/services') return 'services';
   if (cleanPath === '/blog') return 'blog';
   if (cleanPath === '/about') return 'about';
+  if (cleanPath === '/pramod-shetty') return 'founder';
   if (cleanPath === '/contact') return 'contact';
   if (cleanPath === '/terms') return 'terms';
   if (cleanPath === '/privacy') return 'privacy';

@@ -56,6 +56,9 @@ function getBreadcrumbs(page: ActivePage): { label: string; page: ActivePage }[]
   if (page === 'about') {
     return [{ label: 'About Us', page: 'about' }];
   }
+  if (page === 'founder') {
+    return [{ label: 'About Us', page: 'about' }, { label: 'Pramod Shetty', page: 'founder' }];
+  }
   if (page === 'contact') {
     return [{ label: 'Contact Us', page: 'contact' }];
   }

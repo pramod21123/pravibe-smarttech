@@ -51,6 +51,7 @@ export default function Footer({ setActivePage }: FooterProps) {
           <p className="text-sm text-text-muted">
             Building next-generation digital campaigns, AI automated workflows, and brand growth engines from Bengaluru, India.
           </p>
+          <p className="text-sm text-text-muted">Founded by <a href="/pramod-shetty" className="text-white hover:text-brand-red">Pramod Shetty</a>.</p>
         </div>
 
         {/* SERVICES GLASS CONTAINER */}

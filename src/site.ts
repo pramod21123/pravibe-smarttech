@@ -14,7 +14,7 @@ export const SITE = {
   whatsapp: 'https://wa.me/918970382380',
   founder: 'Pramod Shetty',
   summary:
-    'Pravibe Smarttech is an AI video production and Meta ads agency in Jayanagar, Bengaluru. It makes AI films, runs Meta lead ads and builds WhatsApp CRM automations, AI agents and websites for real estate, FMCG and agribusiness brands.',
+    'Pravibe Smarttech is an AI video production and Meta ads agency founded by Pramod Shetty in Jayanagar, Bengaluru. It makes AI films, runs Meta lead ads and builds WhatsApp CRM automations, AI agents and websites for real estate, FMCG and agribusiness brands.',
   address: {
     streetAddress: 'Jayanagar 4th Block',
     addressLocality: 'Bengaluru',
@@ -24,6 +24,15 @@ export const SITE = {
   },
   // Public profiles of the business. Add more (Google Business Profile, LinkedIn, YouTube) here.
   sameAs: ['https://www.instagram.com/pravibe_smarttech/'],
+};
+
+export const FOUNDER = {
+  name: SITE.founder,
+  url: `${SITE.url}/pramod-shetty`,
+  id: `${SITE.url}/pramod-shetty#person`,
+  role: 'Founder, Pravibe Smarttech',
+  description: 'Pramod Shetty is the founder of Pravibe Smarttech, an AI video production and performance marketing studio based in Jayanagar, Bengaluru, India.',
+  image: 'https://lh3.googleusercontent.com/d/1oWQtnHolU8lV5whWO6r-EyUZm9y8pbU3',
 };
 
 export interface PageMeta {
@@ -91,8 +100,12 @@ const META: Partial<Record<ActivePage, PageMeta>> = {
       'Read our findings on prompt-to-film pipelines, real estate launch film retention, agricultural video conversions, and instant lead reply automations.',
   },
   about: {
-    title: 'About Pravibe Smarttech | AI Video & Meta Ads Agency',
-    description: "Built by people who'd rather ship than pitch. Discover Pramod Shetty's story, values, and how the team is structured.",
+    title: 'About Pravibe Smarttech | Founded by Pramod Shetty',
+    description: 'Meet Pravibe Smarttech, the AI video production and performance marketing studio founded by Pramod Shetty in Jayanagar, Bengaluru.',
+  },
+  founder: {
+    title: 'Pramod Shetty | Founder of Pravibe Smarttech, Bengaluru',
+    description: FOUNDER.description,
   },
   contact: {
     title: 'Request a Video Production Quote | Pravibe Smarttech Bengaluru',
@@ -122,6 +135,7 @@ export function knownPaths(): string[] {
     '/blog',
     ...BLOG_ARTICLES.map((a) => `/blog/${a.id}`),
     '/about',
+    '/pramod-shetty',
     '/contact',
     '/terms',
     '/privacy',
@@ -178,7 +192,7 @@ export function organizationNode() {
         availableLanguage: ['English', 'Kannada', 'Hindi'],
       },
     ],
-    founder: { '@type': 'Person', name: SITE.founder },
+    founder: { '@id': FOUNDER.id },
     areaServed: ['Bengaluru', 'Karnataka', 'India'],
     knowsAbout: ['AI Video', 'Meta Lead Ads', 'WhatsApp Automation', 'AI Chat Agents', 'Brand Design', 'Website Development'],
     sameAs: SITE.sameAs,
@@ -190,6 +204,21 @@ export function organizationNode() {
         itemOffered: { '@id': `${SITE.url}/services/${s.id}#service` },
       })),
     },
+  };
+}
+
+export function founderNode() {
+  return {
+    '@type': 'Person',
+    '@id': FOUNDER.id,
+    name: FOUNDER.name,
+    url: FOUNDER.url,
+    image: FOUNDER.image,
+    description: FOUNDER.description,
+    jobTitle: 'Founder',
+    worksFor: { '@id': ORG_ID },
+    mainEntityOfPage: { '@id': `${FOUNDER.url}#webpage` },
+    knowsAbout: ['AI video production', 'Performance marketing', 'Meta ads', 'WhatsApp automation'],
   };
 }
 
@@ -226,6 +255,7 @@ export function buildJsonLd(pathname: string) {
 
   const graph: any[] = [
     organizationNode(),
+    founderNode(),
     {
       '@type': 'WebSite',
       '@id': WEBSITE_ID,
@@ -239,6 +269,7 @@ export function buildJsonLd(pathname: string) {
 
   let pageType = 'WebPage';
   if (page === 'about') pageType = 'AboutPage';
+  if (page === 'founder') pageType = 'ProfilePage';
   if (page === 'contact') pageType = 'ContactPage';
   if (page === 'blog' || page === 'services') pageType = 'CollectionPage';
 
@@ -249,7 +280,8 @@ export function buildJsonLd(pathname: string) {
     name: meta.title,
     description: meta.description,
     isPartOf: { '@id': WEBSITE_ID },
-    about: { '@id': ORG_ID },
+    about: { '@id': page === 'founder' ? FOUNDER.id : ORG_ID },
+    ...(page === 'founder' ? { mainEntity: { '@id': FOUNDER.id } } : {}),
     inLanguage: 'en-IN',
   });
 
@@ -286,7 +318,7 @@ export function buildJsonLd(pathname: string) {
         description: a.excerpt,
         image: a.photoUrl,
         datePublished: toIsoDate(a.date),
-        author: { '@type': 'Person', name: a.author },
+        author: a.author === FOUNDER.name ? { '@id': FOUNDER.id } : { '@type': 'Person', name: a.author },
         publisher: { '@id': ORG_ID },
         mainEntityOfPage: `${SITE.url}/blog/${a.id}`,
         articleSection: a.category,
@@ -306,6 +338,11 @@ export function buildLlmsTxt(): string {
     '',
     `> ${SITE.summary}`,
     '',
+    '## Founder',
+    '',
+    FOUNDER.description,
+    `Founder profile: ${FOUNDER.url}`,
+    '',
     `Contact: ${SITE.telephone} · ${SITE.email} · WhatsApp ${SITE.whatsapp}. Office: Jayanagar 4th Block, Bengaluru 560041, India.`,
     'Every page is also available as Markdown: send `Accept: text/markdown`, or add `.md` to the path (for example /services.md, and /index.md for the homepage).',
     '',
@@ -314,6 +351,7 @@ export function buildLlmsTxt(): string {
     `- [Home](${u('/index.md')}): What we do, results and clients`,
     `- [Services](${u('/services.md')}): All services in one place`,
     `- [About](${u('/about.md')}): Who runs Pravibe Smarttech and how we work`,
+    `- [Pramod Shetty — Founder of Pravibe Smarttech](${u('/pramod-shetty.md')}): Founder profile and articles`,
     `- [Contact](${u('/contact.md')}): Phone, email, WhatsApp and the project quote form`,
     '',
     '## Services',

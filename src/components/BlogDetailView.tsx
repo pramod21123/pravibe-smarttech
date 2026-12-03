@@ -1,6 +1,7 @@
 import React from 'react';
 import { ActivePage, BlogArticle } from '../types';
 import { BLOG_ARTICLES, getOptimizedImageUrl } from '../data';
+import { FOUNDER } from '../site';
 import { Calendar, Clock, ArrowLeft, ChevronRight, User, ArrowUpRight } from 'lucide-react';
 
 interface BlogDetailViewProps {
@@ -279,7 +280,7 @@ export default function BlogDetailView({ articleSlug, setActivePage }: BlogDetai
             <div className="flex flex-wrap items-center gap-y-2 gap-x-6 pt-2 text-xs font-mono text-text-muted border-t border-white/5 mt-6">
               <span className="flex items-center gap-1.5">
                 <User className="h-4 w-4 text-brand-red" />
-                Author: <strong className="text-white font-medium">{article.author}</strong>
+                Author: {article.author === FOUNDER.name ? <a href="/pramod-shetty" className="text-white font-medium hover:text-brand-red">{article.author}</a> : <strong className="text-white font-medium">{article.author}</strong>}
               </span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-brand-red" />

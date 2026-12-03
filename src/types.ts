@@ -10,6 +10,7 @@ export type ActivePage =
   | 'service-website-development'
   | 'blog'
   | 'about'
+  | 'founder'
   | 'contact'
   | 'terms'
   | 'privacy'

@@ -9,6 +9,7 @@ import ServiceDetailView from './components/ServiceDetailView';
 import BlogDetailView from './components/BlogDetailView';
 import BlogView from './components/BlogView';
 import AboutView from './components/AboutView';
+import FounderView from './components/FounderView';
 import ContactView from './components/ContactView';
 import NotFoundView from './components/NotFoundView';
 import { ActivePage } from './types';
@@ -139,6 +140,7 @@ export function AppContent() {
             <Route path="/blog/:blogId" element={<BlogRouteWrapper handlePageChange={handlePageChange} />} />
 
             <Route path="/about" element={<AboutView setActivePage={handlePageChange} />} />
+            <Route path="/pramod-shetty" element={<FounderView />} />
             <Route path="/contact" element={<ContactView setActivePage={handlePageChange} />} />
             <Route path="/terms" element={<LegalView kind="terms" />} />
             <Route path="/privacy" element={<LegalView kind="privacy" />} />

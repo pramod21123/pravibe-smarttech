@@ -1,7 +1,7 @@
 // Read-only tools exposed to AI agents, both in the browser (WebMCP)
 // and through the site's MCP endpoint (/mcp). Keep them side-effect free.
 import { SERVICES, BLOG_ARTICLES, CASE_STUDIES } from './data';
-import { SITE } from './site';
+import { SITE, FOUNDER } from './site';
 
 export interface AgentTool {
   name: string;
@@ -14,6 +14,21 @@ export interface AgentTool {
 const json = (v: unknown) => JSON.stringify(v, null, 2);
 
 export const AGENT_TOOLS: AgentTool[] = [
+  {
+    name: 'get_founder_profile',
+    title: 'Get founder profile',
+    description: 'Read the founder profile of Pramod Shetty, founder of Pravibe Smarttech in Bengaluru.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => json({
+      name: FOUNDER.name,
+      role: FOUNDER.role,
+      description: FOUNDER.description,
+      company: SITE.name,
+      companyUrl: `${SITE.url}/`,
+      profileUrl: FOUNDER.url,
+      studioLocation: 'Jayanagar, Bengaluru, India',
+    }),
+  },
   {
     name: 'list_services',
     title: 'List services',
@@ -89,6 +104,7 @@ export const AGENT_TOOLS: AgentTool[] = [
       json({
         name: SITE.name,
         founder: SITE.founder,
+        founderProfile: FOUNDER.url,
         telephone: SITE.telephone,
         email: SITE.email,
         whatsapp: SITE.whatsapp,
