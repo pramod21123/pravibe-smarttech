@@ -13,7 +13,7 @@ import ContactView from './components/ContactView';
 import NotFoundView from './components/NotFoundView';
 import { ActivePage } from './types';
 import { getActivePageFromPath, getPagePath } from './utils/routes';
-import { getPageMeta, buildJsonLd } from './site';
+import { SITE, getPageMeta, buildJsonLd, normalizePath } from './site';
 import LegalView from './components/LegalView';
 
 function ScrollToTop() {
@@ -71,6 +71,30 @@ export function AppContent() {
       document.head.appendChild(metaDescription);
     }
     metaDescription.setAttribute('content', description);
+
+    const path = normalizePath(location.pathname);
+    const canonicalUrl = `${SITE.url}${path}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
+    for (const [attribute, key, content] of [
+      ['property', 'og:title', title],
+      ['property', 'og:description', description],
+      ['property', 'og:url', canonicalUrl],
+      ['name', 'twitter:title', title],
+    ]) {
+      let meta = document.querySelector(`meta[${attribute}="${key}"]`);
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.setAttribute(attribute, key);
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute('content', content);
+    }
 
     let script = document.getElementById('jsonld-schema');
     if (!script) {

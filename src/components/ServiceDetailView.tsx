@@ -1,6 +1,8 @@
 import React from 'react';
 import { ActivePage, Service } from '../types';
 import { SERVICES } from '../data';
+import { SITE } from '../site';
+import { VIDEO_OFFER, VIDEO_PROCESS_DETAILS } from '../videoOffer';
 import { ArrowLeft, CheckCircle, ChevronRight, Sparkles, Building2, Leaf, HeartHandshake } from 'lucide-react';
 
 interface ServiceDetailViewProps {
@@ -31,7 +33,7 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
       case 'service-ai-video':
         return [
           { num: '70%', label: 'Budget Reductions', desc: 'Average cost reduction across standard walkthrough and promo shoots.' },
-          { num: '48 Hrs', label: 'First-Cut Turnaround', desc: 'High-fidelity cinematic video delivered for review in under two days.' }
+          { num: '48 Hrs', label: 'First-Cut Target', desc: VIDEO_OFFER.timing }
         ];
       case 'service-meta-ads':
         return [
@@ -71,6 +73,7 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
   };
 
   const stats = getServiceStats(serviceSlug);
+  const isVideo = serviceSlug === 'service-ai-video';
 
   return (
     <div className="w-full">
@@ -110,14 +113,20 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
             Specialist Pipeline
           </span>
           <h1 className="font-display font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-tight">
-            {service.title.split(' ')[0]}{' '}
-            <span className="gradient-text-clip">
-              {service.title.split(' ').slice(1).join(' ')}
-            </span>
+            {isVideo ? (
+              <>AI Video Production <span className="gradient-text-clip">for Bengaluru Brands</span></>
+            ) : (
+              <>{service.title.split(' ')[0]} <span className="gradient-text-clip">{service.title.split(' ').slice(1).join(' ')}</span></>
+            )}
           </h1>
           <p className="text-text-grey text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-light">
             {service.longDesc}
           </p>
+          {isVideo && (
+            <a href="/contact" className="inline-flex px-8 py-4 rounded-lg bg-brand-red text-white text-sm font-bold hover:bg-brand-red-hover transition-colors" id="video-hero-quote">
+              Request a video-production quote
+            </a>
+          )}
         </div>
       </section>
 
@@ -143,7 +152,7 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
                       {step.split(' ')[0]} {step.split(' ').slice(1).join(' ')}
                     </h4>
                     <p className="text-xs text-text-muted leading-relaxed">
-                      Rigorous quality checks and prompt deliveries ensure this stage meets your target conversion KPIs.
+                      {isVideo ? VIDEO_PROCESS_DETAILS[index] : 'Rigorous quality checks and prompt deliveries ensure this stage meets your target conversion KPIs.'}
                     </p>
                   </div>
                 </div>
@@ -181,6 +190,20 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
           </div>
         </div>
       </section>
+
+      {isVideo && (
+        <section className="py-16 px-4 bg-[#0A0A0D] border-t border-white/5" aria-labelledby="video-work-heading">
+          <div className="max-w-4xl mx-auto space-y-5 text-center">
+            <h2 id="video-work-heading" className="font-display font-black text-2xl sm:text-3xl text-white">Explore the studio's visual work</h2>
+            <p className="text-sm text-text-grey leading-relaxed max-w-2xl mx-auto">
+              Browse our published studio work on Instagram, then tell us which visual direction fits your product or property. You can also request examples relevant to your brief before agreeing a project.
+            </p>
+            <a href={SITE.sameAs[0]} target="_blank" rel="noopener noreferrer" className="inline-flex px-6 py-3 rounded-lg border border-white/20 text-white text-sm font-bold hover:bg-white/5" id="video-published-work">
+              View Pravibe Smarttech on Instagram
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* 4. SPECIALIZED CONTENT FOR AI AGENTS BLOCK */}
       {serviceSlug === 'service-ai-agents' && (
@@ -262,10 +285,10 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
       <section className="py-20 px-4 bg-bg-black border-t border-white/5 text-center">
         <div className="max-w-3xl mx-auto space-y-6">
           <h2 className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">
-            Deploy this creative system to your campaign pipeline.
+            {isVideo ? 'Tell us about your next video.' : 'Deploy this creative system to your campaign pipeline.'}
           </h2>
           <p className="text-sm text-text-muted leading-relaxed max-w-xl mx-auto">
-            Book an alignment audit to review your current collateral, identify bottleneck points, and see sample custom AI videos.
+            {isVideo ? `Share the format, audience and launch date for a project quote. ${VIDEO_OFFER.demo}` : 'Share your project brief so we can recommend the scope and next steps.'}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
             <button
@@ -276,7 +299,7 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
               className="px-8 py-4 rounded-lg bg-brand-red text-white text-xs font-bold hover:bg-brand-red-hover transition-colors shadow-md shadow-brand-red/15 cursor-pointer"
               id="detail-cta-demo"
             >
-              Get a free demo
+              {isVideo ? 'Request a video-production quote' : 'Request a project quote'}
             </button>
             <button
               onClick={() => {

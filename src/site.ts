@@ -45,9 +45,9 @@ const META: Partial<Record<ActivePage, PageMeta>> = {
       'Explore our full production and lead acquisition services under one roof: AI Video, Meta Ads, WhatsApp CRM, and Custom Intelligent Agents.',
   },
   'service-ai-video': {
-    title: 'AI Video & Films Pipeline | Pravibe Smarttech',
+    title: 'AI Video Production in Bengaluru | Pravibe Smarttech',
     description:
-      'High-end cinematic AI video production that slashes traditional shoot budgets by 70%. Storyboarding, localized voiceovers, and premium rendering.',
+      'AI video production for Bengaluru brands: product ads, real estate walkthroughs and launch films with scripting, editing and sound. Request a project quote.',
   },
   'service-meta-ads': {
     title: 'Meta Ads & Lead Generation | Pravibe Smarttech',
@@ -95,8 +95,8 @@ const META: Partial<Record<ActivePage, PageMeta>> = {
     description: "Built by people who'd rather ship than pitch. Discover Pramod Shetty's story, values, and how the team is structured.",
   },
   contact: {
-    title: 'Get a Free Demo Video | Contact Pravibe Smarttech',
-    description: 'Book a campaign audit with Pramod Shetty. Submit your project parameters to receive a custom AI cinematic storyboard draft.',
+    title: 'Request a Video Production Quote | Pravibe Smarttech Bengaluru',
+    description: 'Tell our Jayanagar, Bengaluru studio about your video brief, budget and launch date. Request a quote or ask about a free AI storyboard draft.',
   },
   terms: {
     title: 'Terms of Service | Pravibe Smarttech',
@@ -314,7 +314,7 @@ export function buildLlmsTxt(): string {
     `- [Home](${u('/index.md')}): What we do, results and clients`,
     `- [Services](${u('/services.md')}): All services in one place`,
     `- [About](${u('/about.md')}): Who runs Pravibe Smarttech and how we work`,
-    `- [Contact](${u('/contact.md')}): Phone, email, WhatsApp and the free demo video form`,
+    `- [Contact](${u('/contact.md')}): Phone, email, WhatsApp and the project quote form`,
     '',
     '## Services',
     '',

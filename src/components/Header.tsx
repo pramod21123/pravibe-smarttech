@@ -279,7 +279,7 @@ export default function Header({ activePage: propActivePage, setActivePage }: He
               className="px-5 py-2.5 rounded-lg bg-brand-red text-white text-xs font-bold hover:bg-brand-red-hover transition-colors shadow-md shadow-brand-red/10 cursor-pointer"
               id="header-cta-demo"
             >
-              Get a free demo
+              Request a quote
             </button>
             <button
               onClick={() => navigateTo('contact')}
@@ -380,7 +380,7 @@ export default function Header({ activePage: propActivePage, setActivePage }: He
                 className="w-full min-h-[48px] py-3.5 rounded-xl bg-brand-red text-white text-center font-bold hover:bg-brand-red-hover transition-colors shadow-lg shadow-brand-red/15 cursor-pointer"
                 id="mobile-cta-demo"
               >
-                Get a free demo
+                Request a quote
               </button>
               <button
                 onClick={() => navigateTo('contact')}

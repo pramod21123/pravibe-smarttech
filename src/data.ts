@@ -6,7 +6,7 @@ export const SERVICES: Service[] = [
     slug: 'service-ai-video',
     title: 'AI Video & Films',
     shortDesc: 'Cinematic AI-first video production that bypasses expensive physical shoots.',
-    longDesc: 'Traditional video shoots demand massive budgets, casting, site scouts, and weeks of post-production. Our AI-first video pipeline delivers high-impact, premium cinematic films in a fraction of the time. We combine advanced generative video models with professional storytelling, human direction, and expert sound design to create campaign-ready videos for social feeds, websites, and launch campaigns.',
+    longDesc: 'Our studio in Jayanagar, Bengaluru creates AI product ads, real estate walkthroughs and brand launch films. We combine generative video with human direction, scripting, editing and sound design for social feeds, websites and launch campaigns. Share your brief, intended platforms and launch date so we can recommend the right scope.',
     icon: 'Film',
     features: [
       'Pre-launch cinematic walkthroughs and lifestyle teasers.',

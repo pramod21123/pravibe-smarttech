@@ -83,7 +83,7 @@ export default function ServicesView({ setActivePage }: ServicesViewProps) {
               <Zap className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
               <div>
                 <h4 className="text-sm font-bold text-[#1A1710]">Pixel-Perfect Speed</h4>
-                <p className="text-xs text-[#1A1710]/70">First-cut video mockups delivered in 48 hours.</p>
+                <p className="text-xs text-[#1A1710]/70">48-hour first-cut target after an agreed brief. Final delivery is scoped with your quote.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -189,7 +189,7 @@ export default function ServicesView({ setActivePage }: ServicesViewProps) {
               className="px-8 py-4 rounded-lg bg-brand-red text-white text-xs font-bold hover:bg-brand-red-hover transition-all cursor-pointer"
               id="services-cta-demo"
             >
-              Get a free demo video
+              Request a project quote
             </button>
             <button
               onClick={() => {

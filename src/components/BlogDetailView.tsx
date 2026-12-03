@@ -347,7 +347,7 @@ export default function BlogDetailView({ articleSlug, setActivePage }: BlogDetai
                   className="px-6 py-3.5 rounded-lg border border-white/20 text-white hover:border-white hover:bg-white/5 text-xs font-bold transition-all text-center cursor-pointer"
                   id="blog-detail-cta-demo"
                 >
-                  Get a free demo
+                  Request a quote
                 </button>
               </div>
             </div>

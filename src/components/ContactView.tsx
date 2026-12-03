@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ActivePage } from '../types';
+import { VIDEO_OFFER } from '../videoOffer';
+import { buildEnquiryPayload } from '../enquiry';
 import { Phone, Mail, MapPin, CheckCircle2, MessageSquare, HelpCircle, ChevronDown, Sparkles, Send, ExternalLink } from 'lucide-react';
 
 interface CustomDropdownProps {
@@ -141,6 +143,8 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
     phone: '',
     company: '',
     service: 'AI Video & Films',
+    budget: '',
+    deadline: '',
     message: ''
   });
 
@@ -156,7 +160,11 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
   const faqItems = [
     {
       q: 'How fast can you turn around a video?',
-      a: 'We deliver initial high-fidelity video concepts and scripts within 24 hours of brief agreement. First-cut cinematic renderings and full grading are delivered within 48 hours, guaranteed.'
+      a: VIDEO_OFFER.timing
+    },
+    {
+      q: 'What does the free storyboard include?',
+      a: VIDEO_OFFER.demo
     },
     {
       q: 'Do you work outside Bengaluru?',
@@ -204,6 +212,7 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
     e.preventDefault();
     if (validateForm()) {
       setIsSending(true);
+      setErrors({});
       const submitted = { ...formData };
       setLastSubmittedData(submitted);
 
@@ -213,15 +222,13 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          body: JSON.stringify({
-            name: submitted.name,
-            email: submitted.email,
-            phone: submitted.phone,
-            message: submitted.message,
-          }),
+          body: JSON.stringify(buildEnquiryPayload(submitted)),
         });
       } catch (err) {
         console.warn('Apps Script submission error:', err);
+        setErrors({ submit: 'We could not send your request. Your brief is still here; please try again or contact us by phone or WhatsApp.' });
+        setIsSending(false);
+        return;
       }
 
       setIsSending(false);
@@ -234,6 +241,8 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
         phone: '',
         company: '',
         service: 'AI Video & Films',
+        budget: '',
+        deadline: '',
         message: ''
       });
     }
@@ -252,10 +261,10 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
             Partner With Us
           </span>
           <h1 className="font-display font-black leading-tight text-white tracking-tight text-4xl sm:text-5xl md:text-6xl">
-            Let's build your <span className="gradient-text-clip">next campaign.</span>
+            Request a <span className="gradient-text-clip">project quote.</span>
           </h1>
           <p className="text-text-grey text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-            Ready to integrate high-velocity video rendering and automated qualifying flows into your business? Submit your brief below and our studio lead will coordinate.
+            Share your brief, budget and target launch date with our Jayanagar, Bengaluru studio. We will discuss the scope and delivery schedule with you.
           </p>
         </div>
       </section>
@@ -354,13 +363,13 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
                   </div>
                   <div className="space-y-2">
                     <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-400 tracking-widest uppercase inline-block">
-                      MESSAGE SENT SUCCESSFULLY
+                      REQUEST SENT
                     </span>
                     <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
-                      Message Submitted Successfully!
+                      Your request has been sent.
                     </h3>
                     <p className="text-xs sm:text-sm text-text-muted max-w-md mx-auto leading-relaxed">
-                      Thank you! Your inquiry has been submitted successfully and our team will get back to you shortly.
+                      Thank you for sharing your brief. For an immediate response or to confirm receipt, call or WhatsApp our studio.
                     </p>
                   </div>
 
@@ -417,7 +426,7 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" id="campaign-brief-form">
                   <h3 className="font-display font-bold text-xl text-white mb-2">
-                    Describe your project parameters
+                    Tell us about your project
                   </h3>
 
                   {/* Name field */}
@@ -516,6 +525,17 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
                     </div>
                   </div>
 
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+                    <div className="space-y-1.5">
+                      <label htmlFor="form-budget" className="text-[11px] font-mono font-semibold text-text-muted uppercase tracking-wider">Project budget (optional)</label>
+                      <input type="text" id="form-budget" name="budget" value={formData.budget} onChange={handleInputChange} placeholder="Your budget in INR, or not decided" className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-text-muted/50 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="form-deadline" className="text-[11px] font-mono font-semibold text-text-muted uppercase tracking-wider">Target launch date (optional)</label>
+                      <input type="date" id="form-deadline" name="deadline" value={formData.deadline} onChange={handleInputChange} className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red [color-scheme:dark]" />
+                    </div>
+                  </div>
+
                   {/* Message field */}
                   <div className="space-y-1.5 text-left">
                     <label htmlFor="form-message" className="text-[11px] font-mono font-semibold text-text-muted uppercase tracking-wider">
@@ -535,6 +555,8 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
                     )}
                   </div>
 
+                  {errors.submit && <p role="alert" className="text-sm text-brand-red">{errors.submit}</p>}
+                  <p className="text-xs text-text-muted leading-relaxed">{VIDEO_OFFER.demo}</p>
                   <button
                     type="submit"
                     disabled={isSending}
@@ -549,7 +571,7 @@ export default function ContactView({ setActivePage }: ContactViewProps) {
                     ) : (
                       <>
                         <Send className="h-4 w-4" />
-                        <span>Send message</span>
+                        <span>Request a project quote</span>
                       </>
                     )}
                   </button>

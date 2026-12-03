@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, Film, Sparkles, CheckCircle2, MessageSquare, ArrowUpRight, TrendingUp, TrendingDown, Clock, Megaphone, MessageSquareText, Cpu, Palette, Share2, Globe, Layout, Zap, Star, Quote } from 'lucide-react';
 import { ActivePage } from '../types';
 import { SERVICES, BLOG_ARTICLES, getOptimizedImageUrl } from '../data';
+import { VIDEO_OFFER } from '../videoOffer';
 
 function HeroImageBackground() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -72,8 +73,8 @@ function ProductionShowcaseSection({ setActivePage }: { setActivePage: (page: Ac
     },
     {
       tag: "SPEED TO MARKET",
-      title: "From brief to live Meta campaign in under 72 hours.",
-      desc: "Our automated pipeline generates high-fidelity visual assets, scripts ad hooks, and deploys WhatsApp follow-up bots at unmatched speed."
+      title: "A clear schedule from brief to first cut.",
+      desc: VIDEO_OFFER.timing
     },
     {
       tag: "ROAS & ACCURACY",
@@ -138,7 +139,7 @@ function ProductionShowcaseSection({ setActivePage }: { setActivePage: (page: Ac
               }`}
             >
               <Film className="h-4 w-4 shrink-0" />
-              <span>Production Reel Showcase</span>
+              <span>Studio Visual Preview</span>
             </button>
             <button
               onClick={() => setActiveTab('news')}
@@ -156,7 +157,7 @@ function ProductionShowcaseSection({ setActivePage }: { setActivePage: (page: Ac
           {activeTab === 'video' ? (
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-bold text-emerald-400 self-start sm:self-center">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-              HIGH-FIDELITY REEL
+              VISUAL PREVIEW
             </span>
           ) : (
             <span className="text-xs font-mono text-text-muted self-start sm:self-center">
@@ -198,7 +199,7 @@ function ProductionShowcaseSection({ setActivePage }: { setActivePage: (page: Ac
               {/* Feature Pills */}
               <div className="flex flex-wrap gap-2 pt-1">
                 <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10 text-xs font-mono text-white/90">
-                  ⚡ 72hr Delivery
+                  ⚡ {VIDEO_OFFER.firstCutLabel}
                 </span>
                 <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10 text-xs font-mono text-white/90">
                   🎬 4K AI Render
@@ -963,14 +964,14 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
                 className="px-8 py-4 rounded-xl bg-brand-red text-white text-sm font-bold hover:bg-brand-red-hover transition-all shadow-xl shadow-brand-red/25 text-center cursor-pointer"
                 id="hero-cta-contact"
               >
-                Request a custom pilot
+                Request a video-production quote
               </button>
               <a
                 href="#production-showcase"
                 className="px-8 py-4 rounded-xl border border-white/20 bg-black/30 backdrop-blur-sm text-white text-sm font-bold hover:border-white hover:bg-white/10 transition-all text-center"
                 id="hero-cta-why"
               >
-                Watch Production Reel ↓
+                Explore Studio Preview ↓
               </a>
             </div>
           </div>
@@ -991,7 +992,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
               High-Fidelity AI Video & Campaign Production
             </h2>
             <p className="text-text-grey text-sm sm:text-base">
-              Explore our cinematic ad reel and studio capability briefs below.
+              Explore our studio visual preview and capability briefs below.
             </p>
           </div>
 
@@ -1033,7 +1034,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
                 className="px-6 py-3 rounded-lg bg-brand-red text-white text-xs font-bold hover:bg-brand-red-hover transition-colors shadow-md shadow-brand-red/10 cursor-pointer"
                 id="stack-cta-sample"
               >
-                Request a free demo
+                Ask about a free storyboard
               </button>
             </div>
           </div>
@@ -1045,8 +1046,8 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
               <span className="text-brand-red font-bold shrink-0 ml-2">ACTIVE &rarr;</span>
             </div>
             <div className="bg-gradient-to-r from-orange-500/10 to-brand-red/10 border border-orange-500/20 rounded-xl py-3.5 px-5 flex flex-row items-center justify-between text-xs font-mono font-medium tracking-wide text-white">
-              <span className="truncate">⚡ TURNAROUND: COMPLETED WITHIN 48 HOURS</span>
-              <span className="text-orange-500 font-bold shrink-0 ml-2">GUARANTEED &rarr;</span>
+              <span className="truncate">⚡ {VIDEO_OFFER.firstCutLabel.toUpperCase()}</span>
+              <span className="text-orange-500 font-bold shrink-0 ml-2">AFTER AGREED BRIEF &rarr;</span>
             </div>
           </div>
 
@@ -1170,7 +1171,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
                   step: '02',
                   tag: 'CREATIVE BRIEF',
                   title: 'Script & Storyboard',
-                  desc: 'Within 24 hours, we deliver a completed script and generative AI art storyboards illustrating the creative mood.',
+                  desc: 'Review a script and AI storyboard illustrating the creative direction before video production begins.',
                   icon: <Palette className="h-5 w-5" />,
                   accent: 'from-purple-500 via-rose-500 to-purple-500',
                   badgeBg: 'from-rose-500 to-purple-600'
@@ -1231,7 +1232,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
             }}
           >
             <p className="inline-block text-sm md:text-base text-text-grey bg-white/5 border border-white/10 py-3 px-6 rounded-lg font-medium">
-              Typical brief-to-first-cut turnaround:{' '}
+              First-cut target after agreed brief:{' '}
               <span className="font-bold gradient-text-clip min-w-[70px] inline-block text-center">
                 {turnaroundHours} hours
               </span>
@@ -1377,7 +1378,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style={{ perspective: '1200px' }}>
             {[
               { num: '70%', label: 'Cost Reduction', tag: 'SAVINGS METRIC', icon: <TrendingDown className="h-5 w-5" />, desc: 'Slashed physical overhead and production delay versus traditional ad shoots.' },
-              { num: '48h', label: 'Turnaround Delivery', tag: 'SPEED BENCHMARK', icon: <Clock className="h-5 w-5" />, desc: 'Initial storyboards and high-fidelity video draft ready for your review.' },
+              { num: '48h', label: 'First-Cut Target', tag: 'PRODUCTION TIMING', icon: <Clock className="h-5 w-5" />, desc: VIDEO_OFFER.timing },
               { num: '100+', label: 'Films Delivered', tag: 'PRODUCTION ASSETS', icon: <Film className="h-5 w-5" />, desc: 'Active, high-converting social assets engineered for targeted audiences.' },
               { num: '92%', label: 'Auto-Engaged Leads', tag: 'CONVERSION CRM', icon: <Zap className="h-5 w-5" />, desc: 'Inbound prospects instantly qualified and chatted with on WhatsApp CRM.' }
             ].map((stat, idx) => (
@@ -1540,7 +1541,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             { title: 'Build your content strategy', action: 'Plan a consult', desc: 'Audit your existing ad creative, identify leakage in your conversion funnel, and layout a high-velocity production plan.' },
-            { title: 'Get a free demo video', action: 'Request sample render', desc: 'Provide us with your project details or product concept, and we will render a custom AI-first cinematic storyboard draft.' },
+            { title: 'Explore a free storyboard draft', action: 'Ask about a storyboard', desc: VIDEO_OFFER.demo },
             { title: 'See the studio in action', action: 'Explore our studio', desc: 'Schedule a screen-share session to see our live AI generation, color grading, editing, and sound design workflow.' }
           ].map((cta, idx) => (
             <div key={cta.title} className="glass-card p-8 flex flex-col justify-between space-y-8">
