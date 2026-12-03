@@ -124,6 +124,9 @@ export default function Footer({ setActivePage }: FooterProps) {
               <p className="text-sm text-white font-medium">
                 Jayanagar 4th Block, Bengaluru, Karnataka, India
               </p>
+              <a href="/ai-production-agency-bengaluru" className="text-xs text-text-muted hover:text-brand-red">
+                AI production agency in Bengaluru
+              </a>
             </div>
 
             {/* Action Chips */}

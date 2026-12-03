@@ -14,6 +14,7 @@ export type ActivePage =
   | 'contact'
   | 'terms'
   | 'privacy'
+  | 'ai-agency-bengaluru'
   | 'blog-prompt-to-film'
   | 'blog-ai-walkthroughs-prelaunch'
   | 'blog-crop-nutrition-video'

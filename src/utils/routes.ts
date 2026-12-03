@@ -9,6 +9,7 @@ export function getPagePath(page: ActivePage): string {
   if (page === 'contact') return '/contact';
   if (page === 'terms') return '/terms';
   if (page === 'privacy') return '/privacy';
+  if (page === 'ai-agency-bengaluru') return '/ai-production-agency-bengaluru';
 
   if (page.startsWith('service-')) {
     const id = page.replace('service-', '');
@@ -34,6 +35,7 @@ export function getActivePageFromPath(pathname: string): ActivePage {
   if (cleanPath === '/contact') return 'contact';
   if (cleanPath === '/terms') return 'terms';
   if (cleanPath === '/privacy') return 'privacy';
+  if (cleanPath === '/ai-production-agency-bengaluru') return 'ai-agency-bengaluru';
 
   if (cleanPath.startsWith('/services/')) {
     const id = cleanPath.replace('/services/', '');

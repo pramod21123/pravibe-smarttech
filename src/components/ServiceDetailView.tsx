@@ -171,6 +171,11 @@ export default function ServiceDetailView({ serviceSlug, setActivePage }: Servic
               <p className="text-sm text-text-grey leading-relaxed">
                 {service.whoItIsFor}
               </p>
+              {isVideo && (
+                <a href="/ai-production-agency-bengaluru" className="inline-block mt-4 text-sm text-brand-red font-bold hover:underline">
+                  Our AI production studio in Bengaluru
+                </a>
+              )}
             </div>
 
             {/* Core Features list */}

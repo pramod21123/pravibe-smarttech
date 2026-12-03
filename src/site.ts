@@ -3,6 +3,7 @@
 import { ActivePage } from './types';
 import { SERVICES, BLOG_ARTICLES } from './data';
 import { getActivePageFromPath, getPagePath } from './utils/routes';
+import { BENGALURU_FAQ, BENGALURU_PATH } from './bengaluru';
 
 export const SITE = {
   name: 'Pravibe Smarttech',
@@ -111,6 +112,11 @@ const META: Partial<Record<ActivePage, PageMeta>> = {
     title: 'Request a Video Production Quote | Pravibe Smarttech Bengaluru',
     description: 'Tell our Jayanagar, Bengaluru studio about your video brief, budget and launch date. Request a quote or ask about a free AI storyboard draft.',
   },
+  'ai-agency-bengaluru': {
+    title: 'AI Production Agency in Bengaluru | Pravibe Smarttech',
+    description:
+      'AI production agency in Jayanagar, Bengaluru making AI ad films, 3D explainers, real estate walkthroughs and Kannada reels. One reel hit 3 crore+ views. Get a quote.',
+  },
   terms: {
     title: 'Terms of Service | Pravibe Smarttech',
     description: 'The terms that apply when you use pravibesmarttech.com or hire Pravibe Smarttech for a project.',
@@ -137,6 +143,7 @@ export function knownPaths(): string[] {
     '/about',
     '/pramod-shetty',
     '/contact',
+    BENGALURU_PATH,
     '/terms',
     '/privacy',
   ];
@@ -194,7 +201,7 @@ export function organizationNode() {
     ],
     founder: { '@id': FOUNDER.id },
     areaServed: ['Bengaluru', 'Karnataka', 'India'],
-    knowsAbout: ['AI Video', 'Meta Lead Ads', 'WhatsApp Automation', 'AI Chat Agents', 'Brand Design', 'Website Development'],
+    knowsAbout: ['AI Video Production', 'AI Ad Films', 'Generative AI Video', 'AI Video', 'Meta Lead Ads', 'WhatsApp Automation', 'AI Chat Agents', 'Brand Design', 'Website Development'],
     sameAs: SITE.sameAs,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -297,6 +304,34 @@ export function buildJsonLd(pathname: string) {
     }
   }
 
+  if (page === 'ai-agency-bengaluru') {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${SITE.url}${BENGALURU_PATH}#service`,
+      name: 'AI production agency in Bengaluru',
+      serviceType: 'AI video production',
+      description: getPageMeta(BENGALURU_PATH).description,
+      url: `${SITE.url}${BENGALURU_PATH}`,
+      provider: { '@id': ORG_ID },
+      areaServed: [
+        { '@type': 'City', name: 'Bengaluru' },
+        { '@type': 'State', name: 'Karnataka' },
+        { '@type': 'Country', name: 'India' },
+      ],
+      availableLanguage: ['English', 'Kannada', 'Hindi'],
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}${BENGALURU_PATH}#faq`,
+      mainEntity: BENGALURU_FAQ.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+    graph.push(crumb([{ name: 'Home', path: '/' }, { name: 'AI Video', path: '/services/ai-video' }, { name: 'AI production agency in Bengaluru', path: BENGALURU_PATH }]));
+  }
+
   if (page === 'blog') {
     graph.push({
       '@type': 'Blog',
@@ -353,6 +388,7 @@ export function buildLlmsTxt(): string {
     `- [About](${u('/about.md')}): Who runs Pravibe Smarttech and how we work`,
     `- [Pramod Shetty — Founder of Pravibe Smarttech](${u('/pramod-shetty.md')}): Founder profile and articles`,
     `- [Contact](${u('/contact.md')}): Phone, email, WhatsApp and the project quote form`,
+    `- [AI production agency in Bengaluru](${u(`${BENGALURU_PATH}.md`)}): What our Jayanagar studio produces, how projects run, and FAQs`,
     '',
     '## Services',
     '',

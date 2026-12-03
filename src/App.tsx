@@ -16,6 +16,7 @@ import { ActivePage } from './types';
 import { getActivePageFromPath, getPagePath } from './utils/routes';
 import { SITE, getPageMeta, buildJsonLd, normalizePath } from './site';
 import LegalView from './components/LegalView';
+import BengaluruAgencyView from './components/BengaluruAgencyView';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -144,6 +145,7 @@ export function AppContent() {
             <Route path="/contact" element={<ContactView setActivePage={handlePageChange} />} />
             <Route path="/terms" element={<LegalView kind="terms" />} />
             <Route path="/privacy" element={<LegalView kind="privacy" />} />
+            <Route path="/ai-production-agency-bengaluru" element={<BengaluruAgencyView />} />
 
             <Route path="*" element={<NotFoundView setActivePage={handlePageChange} />} />
           </Routes>
