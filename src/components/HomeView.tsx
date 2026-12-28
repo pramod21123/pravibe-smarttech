@@ -948,7 +948,7 @@ export default function HomeView({ setActivePage }: HomeViewProps) {
           {/* Hero Left Content - Positioned towards top left with generous right padding */}
           <div className="max-w-xl lg:max-w-2xl pr-2 sm:pr-6 md:pr-8 space-y-6 sm:space-y-8 text-center md:text-left">
             <h1 className="font-display font-black leading-tight text-white tracking-tight hero-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
-              Create in the AI Age, <span className="gradient-text-clip">Cinematically.</span>
+              AI video production in Bengaluru, made <span className="gradient-text-clip">cinematically.</span>
             </h1>
             
             <p className="text-white/90 text-base sm:text-lg md:text-xl leading-relaxed font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] bg-black/40 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/10">

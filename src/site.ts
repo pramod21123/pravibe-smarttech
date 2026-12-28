@@ -32,7 +32,7 @@ export const FOUNDER = {
   url: `${SITE.url}/pramod-shetty`,
   id: `${SITE.url}/pramod-shetty#person`,
   role: 'Founder, Pravibe Smarttech',
-  description: 'Pramod Shetty is the founder of Pravibe Smarttech, an AI video production and performance marketing studio based in Jayanagar, Bengaluru, India.',
+  description: 'Pramod Shetty is from Kundapura, Karnataka. He is the founder of Pravibe Smarttech, an AI video production studio in Jayanagar, Bengaluru.',
   image: 'https://lh3.googleusercontent.com/d/1oWQtnHolU8lV5whWO6r-EyUZm9y8pbU3',
 };
 
@@ -42,17 +42,17 @@ export interface PageMeta {
 }
 
 const DEFAULT_META: PageMeta = {
-  title: 'AI Video Production & Meta Ads Agency | Pravibe Smarttech',
+  title: 'AI Video Production Company in Bengaluru | Pravibe Smarttech',
   description:
-    'High-fidelity video production, Meta lead ads, and WhatsApp CRM automations for real estate, FMCG, and agribusinesses in Jayanagar, Bengaluru.',
+    'AI video production company in Jayanagar, Bengaluru. AI ad films, Meta lead ads and WhatsApp automation for real estate, FMCG and agri brands. Get a quote.',
 };
 
 const META: Partial<Record<ActivePage, PageMeta>> = {
   home: DEFAULT_META,
   services: {
-    title: 'Specialist Capabilities & Pipelines | Pravibe Smarttech',
+    title: 'AI Video, Meta Ads & Web Design Services | Pravibe Smarttech',
     description:
-      'Explore our full production and lead acquisition services under one roof: AI Video, Meta Ads, WhatsApp CRM, and Custom Intelligent Agents.',
+      'AI video, Meta ads, WhatsApp CRM, AI agents, brand design, social media and websites from one studio in Jayanagar, Bengaluru.',
   },
   'service-ai-video': {
     title: 'AI Video Production in Bengaluru | Pravibe Smarttech',
@@ -60,28 +60,28 @@ const META: Partial<Record<ActivePage, PageMeta>> = {
       'AI video production for Bengaluru brands: product ads, real estate walkthroughs and launch films with scripting, editing and sound. Request a project quote.',
   },
   'service-meta-ads': {
-    title: 'Meta Ads & Lead Generation | Pravibe Smarttech',
-    description: 'Facebook & Instagram conversion campaigns engineered for serious ROAS and predictable buyer pipelines.',
+    title: 'Meta Ads Agency in Bengaluru | Pravibe Smarttech',
+    description: 'Facebook and Instagram lead ads for real estate, FMCG and agri brands, planned and run from our Jayanagar, Bengaluru studio. Request a quote.',
   },
   'service-whatsapp-crm': {
-    title: 'WhatsApp CRM Integration | Pravibe Smarttech',
-    description: 'Convert lead clicks into qualified buyer conversations in under 60 seconds with our automated chat sequences.',
+    title: 'WhatsApp CRM Setup in Bengaluru | Pravibe Smarttech',
+    description: 'WhatsApp CRM and automatic replies that answer and sort new leads from your ads. Set up by Pravibe Smarttech, Jayanagar, Bengaluru.',
   },
   'service-ai-agents': {
     title: 'AI Intelligent Agents & Automation | Pravibe Smarttech',
     description: 'Custom AI agents trained on your business knowledge to resolve front-line inquiries and book appointments 24/7.',
   },
   'service-brand-design': {
-    title: 'Brand & Promo Design | Pravibe Smarttech',
-    description: 'Scroll-stopping digital brand identities, packaging concepts, and collateral optimized specifically for mobile screens.',
+    title: 'Graphic & Brand Design in Bengaluru | Pravibe Smarttech',
+    description: 'Logos, posts, packaging concepts and promo design for Bengaluru brands, made for mobile screens. Request a quote from Pravibe Smarttech.',
   },
   'service-social-media': {
-    title: 'Social Media Management | Pravibe Smarttech',
-    description: 'Full-service content scheduling, video script-writing, and audience engagement to turn social into a compounding asset.',
+    title: 'Social Media Management in Bengaluru | Pravibe Smarttech',
+    description: 'Social media management for Bengaluru brands: planning, posts, reels and scheduling, with AI video made in-house. Request a quote.',
   },
   'service-website-development': {
-    title: 'Website Development | Pravibe Smarttech',
-    description: 'High-converting landing page layouts and custom multipage website experiences built for sub-second speed and lead capture.',
+    title: 'Website Design in Bengaluru | Pravibe Smarttech',
+    description: 'Landing pages and full websites for Bengaluru businesses, built for mobile and lead capture by Pravibe Smarttech in Jayanagar. Get a quote.',
   },
   'blog-prompt-to-film': {
     title: 'Prompt-to-Film Pipeline | Pravibe Insights',
@@ -101,11 +101,11 @@ const META: Partial<Record<ActivePage, PageMeta>> = {
       'Read our findings on prompt-to-film pipelines, real estate launch film retention, agricultural video conversions, and instant lead reply automations.',
   },
   about: {
-    title: 'About Pravibe Smarttech | Founded by Pramod Shetty',
-    description: 'Meet Pravibe Smarttech, the AI video production and performance marketing studio founded by Pramod Shetty in Jayanagar, Bengaluru.',
+    title: 'About Pravibe Smarttech | Founder Pramod Shetty',
+    description: 'Meet Pravibe Smarttech, the AI video and performance marketing studio in Jayanagar, Bengaluru, founded by Pramod Shetty.',
   },
   founder: {
-    title: 'Pramod Shetty | Founder of Pravibe Smarttech, Bengaluru',
+    title: 'Pramod Shetty, Kundapura | Founder of Pravibe Smarttech',
     description: FOUNDER.description,
   },
   contact: {
@@ -223,6 +223,7 @@ export function founderNode() {
     image: FOUNDER.image,
     description: FOUNDER.description,
     jobTitle: 'Founder',
+    homeLocation: { '@type': 'Place', name: 'Kundapura, Karnataka, India' },
     worksFor: { '@id': ORG_ID },
     mainEntityOfPage: { '@id': `${FOUNDER.url}#webpage` },
     knowsAbout: ['AI video production', 'Performance marketing', 'Meta ads', 'WhatsApp automation'],
